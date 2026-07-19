@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Quiz</title>
+        <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+        <style>
+            body {
+                background-color: goldenrod;
+            }
+            .quizCentre {
+                background-color: gold;
+                color:black;
+                font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+                font-size:10pt;
+                width: 100%;
+                border-radius: 5px;
+                height: auto;
+                padding: 20px;
+                margin: 20px auto;
+            }
+            input[type="text"] {
+                background-color: yellow;
+                border: 1px solid black;
+                width: 30%;
+                height: 20px;
+                text-align: center;
+                padding: 5px;
+                margin: 10px 0;
+                color: black;
+                font-size:medium;
+                font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+                border-radius: 5px;
+            }
+        </style>
+        <script>
+           var theme = "Chemistry";
+var QuestionArray = [
+    "How many total atoms are present in 0.5 moles of water (H2O)?",
+    "Which of the following processes results in a decrease in the entropy (ΔS < 0) of the system?",
+    "For an exothermic reaction occurring at constant pressure, what are the signs of the enthalpy change (ΔH) and the heat exchange (q)?",
+    "Which group 17 element has the highest electron affinity (most negative electron gain enthalpy)?",
+    "Given: C(s) + O2(g) -> CO2(g) [ΔH = -393.5 kJ] and 2CO(g) + O2(g) -> 2CO2(g) [ΔH = -566.0 kJ]. What is the enthalpy of formation for 1 mole of CO(g)?",
+    "What is the mass in grams of 2.5 moles of Calcium Carbonate (CaCO3)? (Molar masses: Ca=40, C=12, O=16)",
+    "Which of the following statements best describes the trend in first ionization energy across Period 3 from sodium to argon?",
+    "Under what temperature conditions will a reaction be spontaneous if both ΔH and ΔS are positive?",
+    "Which element possesses the ground-state electron configuration [Ar] 3d10 4s1?",
+    "According to Hess's Law, if a reaction is carried out in a series of steps, how is the overall ΔH related to the individual steps?"
+];
+
+var OptionArray = [
+    "(1) 3.01 x 10^23 atoms,(2) 9.03 x 10^23 atoms,(3) 6.02 x 10^23 atoms,(4) 1.81 x 10^24 atoms",
+    "(1) Sublimation of dry ice,(2) Dissolving salt in water,(3) Freezing of liquid water into ice,(4) Thermal decomposition of CaCO3",
+    "(1) ΔH is positive; q is positive,(2) ΔH is negative; q is positive,(3) ΔH is positive; q is negative,(4) ΔH is negative; q is negative",
+    "(1) Fluorine,(2) Bromine,(3) Chlorine,(4) Iodine",
+    "(1) -221.0 kJ,(2) -110.5 kJ,(3) -676.5 kJ,(4) +110.5 kJ",
+    "(1) 100 g,(2) 150 g,(3) 40 g,(4) 250 g",
+    "(1) It generally increases due to increasing nuclear charge,(2) It decreases steadily due to increased shielding,(3) It remains constant across the entire period,(4) It drops sharply at every noble gas",
+    "(1) Only at low temperatures,(2) Only at high temperatures,(3) At all temperatures,(4) It will never be spontaneous",
+    "(1) Chromium,(2) Zinc,(3) Copper,(4) Potassium",
+    "(1) It depends only on the path taken by the quickest step,(2) It is always equal to zero,(3) It is the product of the individual steps,(4) It is the sum of the enthalpy changes for the individual steps"
+];
+
+var AnswerArray = [
+    "2",
+    "3",
+    "4",
+    "3",
+    "2",
+    "4",
+    "1",
+    "2",
+    "3",
+    "4"
+];
+      function loadQuestions() {
+            OptionArray.forEach(function(option, index) {
+                document.getElementById("option" + (index + 1)).innerHTML = option;
+            });
+            QuestionArray.forEach(function(question, index) {
+                document.getElementById("question" + (index + 1)).innerHTML = question;
+            });
+        
+        }
+        function checkAnswer(questionId) {
+            var inputElement = document.getElementById("answerSpace" + questionId);
+            var resultField = document.getElementById("answer" + questionId);
+            document.getElementById("themeSpace").value = theme;
+            inputElement.value = inputElement.value.trim();
+            var userAnswer = inputElement.value;
+            var correctAnswer = String(AnswerArray[questionId - 1]).trim();
+    
+            if (userAnswer === "") {
+                resultField.value = "Please enter an answer.";
+                return; 
+            }
+            if (userAnswer === correctAnswer) {
+                resultField.value = "Correct!";
+            } 
+            else {
+                resultField.value = "Incorrect. The correct answer is: " + correctAnswer;
+            }
+        }
+
+        function tick() {
+            window.setTimeout(tick, 500)
+            loadQuestions();
+            checkAnswer(1); checkAnswer(2); checkAnswer(3); checkAnswer(4); checkAnswer(5); checkAnswer(6); checkAnswer(7); checkAnswer(8); checkAnswer(9); checkAnswer(10);
+        }
+        </script>
+    </head>
+    <body>
+        <section>
+            <div class="quizCentre">
+                <h1>Welcome to Quiz!</h1>
+                <h2>How to start using the Quiz: </h2>
+                <ul style="font-size:medium;">
+                    <li style="font-size: medium;">There are 10 questions, each with 4 options.</li>
+                    <li style="font-size: medium;">You have to select the correct answer from 4 options.</li>
+                    <li style="font-size: medium;">For example, if you think the correct option is (3), write 3 in the answer box.</li>
+                    <li style="font-size: medium;">Answers will be dynamically displayed, as soon as you submit your answer.</li>
+                    <li style="font-size: medium;">If you are wrong, the correct answer will be shown.</li>
+                </ul>
+                <strong style="font-size: large;">Theme of the day:</strong>
+                <input type="text" id="themeSpace" readonly style="font-size: medium"/>
+            </div>
+                <div class="quizCentre">
+                    <h3>Question 1:</h3>
+                    <h3 id="question1"></h3>
+                    <h3 id="option1"></h3>
+                    <input type="text" placeholder="Enter your answer here" onclick="checkAnswer(1)" id="answerSpace1"/>
+                    <input type="text" id="answer1" readonly/>
+                    <h3>Question 2:</h3>
+                    <h3 id="question2"></h3>
+                    <h3 id="option2"></h3>
+                    <input type="text" placeholder="Enter your answer here" onclick="checkAnswer(2)" id="answerSpace2"/>
+                    <input type="text" id="answer2" readonly/>
+                    <h3>Question 3:</h3>
+                    <h3 id="question3"></h3>
+                    <h3 id="option3"></h3>
+                    <input type="text" placeholder="Enter your answer here" onclick="checkAnswer(3)" id="answerSpace3"/>
+                    <input type="text" id="answer3" readonly/>
+                    <h3>Question 4:</h3>
+                    <h3 id="question4"></h3>
+                    <h3 id="option4"></h3>
+                    <input type="text" placeholder="Enter your answer here" onclick="checkAnswer(4)" id="answerSpace4"/>
+                    <input type="text" id="answer4" readonly/>
+                    <h3>Question 5:</h3>
+                    <h3 id="question5"></h3>
+                    <h3 id="option5"></h3>
+                    <input type="text" placeholder="Enter your answer here" onclick="checkAnswer(5)" id="answerSpace5"/>
+                    <input type="text" id="answer5" readonly/>
+                    <h3>Question 6:</h3>
+                    <h3 id="question6"></h3>
+                    <h3 id="option6"></h3>
+                    <input type="text" placeholder="Enter your answer here" onclick="checkAnswer(6)" id="answerSpace6"/>
+                    <input type="text" id="answer6" readonly/>
+                    <h3>Question 7:</h3>
+                    <h3 id="question7"></h3>
+                    <h3 id="option7"></h3>
+                    <input type="text" placeholder="Enter your answer here" onclick="checkAnswer(7)" id="answerSpace7"/>
+                    <input type="text" id="answer7" readonly/>
+                    <h3>Question 8:</h3>
+                    <h3 id="question8"></h3>
+                    <h3 id="option8"></h3>
+                    <input type="text" placeholder="Enter your answer here" onclick="checkAnswer(8)" id="answerSpace8"/>
+                    <input type="text" id="answer8" readonly/>
+                    <h3>Question 9:</h3>
+                    <h3 id="question9"></h3>
+                    <h3 id="option9"></h3>
+                    <input type="text" placeholder="Enter your answer here" onclick="checkAnswer(9)" id="answerSpace9"/>
+                    <input type="text" id="answer9" readonly/>
+                    <h3>Question 10:</h3>
+                    <h3 id="question10"></h3>
+                    <h3 id="option10"></h3>
+                    <input type="text" placeholder="Enter your answer here" onclick="checkAnswer(10)" id="answerSpace10"/>
+                    <input type="text" id="answer10" readonly/>
+        </div>
+        <script>
+               tick();
+        </script>
+    </body>
+</html>
