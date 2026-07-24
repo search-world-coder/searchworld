@@ -145,13 +145,17 @@
         }
         setInterval(displayDateTime, 1000);
 
-        function addTask() {
+        function createTaskElement(text, isCompleted) {
             var container = document.createElement("div");
             container.className = "task-container";
+            if (isCompleted) {
+                container.classList.add("completed");
+            }
 
             var checkbox = document.createElement("input");
             checkbox.type = "checkbox";
             checkbox.className = "task-checkbox";
+            checkbox.checked = isCompleted;
             checkbox.onclick = function() {
                 if (checkbox.checked) {
                     container.classList.add("completed");
@@ -164,6 +168,7 @@
             var textarea = document.createElement("textarea");
             textarea.className = "task1";
             textarea.placeholder = "Write your task details here...";
+            textarea.value = text;
             textarea.addEventListener("input", saveList);
 
             var buttonDelete = document.createElement("button");
@@ -177,58 +182,48 @@
             container.appendChild(checkbox);
             container.appendChild(textarea);
             container.appendChild(buttonDelete);
+            return container;
+        }
+
+        function addTask() {
+            var container = createTaskElement("", false);
             document.getElementById("list").appendChild(container);
             saveList();
         }
 
         function saveList() {
-            var textareas = document.querySelectorAll(".task1");
-            textareas.forEach(function(box) {
-                box.textContent = box.value;
-            });
-
-            var checkboxes = document.querySelectorAll(".task-checkbox");
-            checkboxes.forEach(function(cb) {
-                if (cb.checked) {
-                    cb.setAttribute("checked", "checked");
-                } else {
-                    cb.removeAttribute("checked");
+            var tasks = [];
+            var containers = document.querySelectorAll(".task-container");
+            
+            containers.forEach(function(container) {
+                var box = container.querySelector(".task1");
+                var cb = container.querySelector(".task-checkbox");
+                if (box && cb) {
+                    tasks.push({
+                        text: box.value,
+                        completed: cb.checked
+                    });
                 }
             });
 
-            localStorage.storageSpace = document.getElementById("list").innerHTML;
+            localStorage.todoTasksData = JSON.stringify(tasks);
         }
 
         function loadList() {
-            document.getElementById("list").innerHTML = localStorage.storageSpace;  
-            var containers = document.querySelectorAll(".task-container");
-            containers.forEach(function(container) {
-                var box = container.querySelector(".task1");
-                var checkbox = container.querySelector(".task-checkbox");
-                var associatedBtn = container.querySelector(".delete-btn");
+            if (!localStorage.todoTasksData) return;
+            
+            try {
+                var tasks = JSON.parse(localStorage.todoTasksData);
+                var listContainer = document.getElementById("list");
+                listContainer.innerHTML = ""; // Clears any corrupted innerHTML completely
                 
-                if (checkbox) {
-                    checkbox.checked = checkbox.hasAttribute("checked");
-                    checkbox.onclick = function() {
-                        if (checkbox.checked) {
-                            container.classList.add("completed");
-                        } else {
-                            container.classList.remove("completed");
-                        }
-                        saveList();
-                    };
-                }
-                if (box) {
-                    box.value = box.textContent;
-                    box.addEventListener("input", saveList);
-                }
-                if (associatedBtn) {
-                    associatedBtn.onclick = function() {
-                        container.remove();
-                        saveList();
-                    };
-                }
-            });
+                tasks.forEach(function(task) {
+                    var container = createTaskElement(task.text, task.completed);
+                    listContainer.appendChild(container);
+                });
+            } catch(e) {
+                console.error("Error loading tasks", e);
+            }
         }
     </script>
 </head>
@@ -246,9 +241,7 @@
 
     <script>
         displayDateTime();
-        if (localStorage.storageSpace) {
-            loadList();
-        }
+        loadList();
     </script>
 </body>
 </html>
