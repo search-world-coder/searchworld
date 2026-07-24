@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-do List App</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: url(todolistimage.jpg);
+            background-size: cover;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .controls-container {
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .dateTimeSpace, .createTask {
+            font-size: 20px;
+            font-weight: bold;
+            background-color: #f2f2f2;
+            padding: 10px 15px;
+            border-radius: 5px;
+            color: #333;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .dateTimeSpace {
+            flex-grow: 1;
+            min-height: 44px;
+            box-sizing: border-box;
+        }
+
+        #list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .task-container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 12px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+        .task-checkbox {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .task1 {
+            font-size: 16px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            flex-grow: 1;
+            height: 80px;
+            resize: vertical;
+            box-sizing: border-box;
+            transition: opacity 0.2s, text-decoration 0.2s;
+        }
+
+        .task-container.completed .task1 {
+            text-decoration: line-through;
+            opacity: 0.5;
+            background-color: #e9e9e9;
+        }
+
+        input[type="button"] {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            text-align: center;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        input[type="button"]:hover {
+            background-color: #45a049;
+        }
+
+        .delete-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            align-self: stretch;
+            padding: 0 20px;
+            text-align: center;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .delete-btn:hover {
+            background-color: #da190b;
+        }
+    </style>
+    <script>
+        function displayDateTime() {
+            var date = new Date();
+            var options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            var el = document.getElementById("displayDateTime");
+            if(el) {
+                el.innerHTML = date.toLocaleString(undefined, options);
+            }
+        }
+        setInterval(displayDateTime, 1000);
+
+        function addTask() {
+            var container = document.createElement("div");
+            container.className = "task-container";
+
+            var checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "task-checkbox";
+            checkbox.onclick = function() {
+                if (checkbox.checked) {
+                    container.classList.add("completed");
+                } else {
+                    container.classList.remove("completed");
+                }
+                saveList();
+            };
+
+            var textarea = document.createElement("textarea");
+            textarea.className = "task1";
+            textarea.placeholder = "Write your task details here...";
+            textarea.addEventListener("input", saveList);
+
+            var buttonDelete = document.createElement("button");
+            buttonDelete.textContent = "Delete";
+            buttonDelete.className = "delete-btn";
+            buttonDelete.onclick = function() {
+                container.remove(); 
+                saveList();
+            };
+
+            container.appendChild(checkbox);
+            container.appendChild(textarea);
+            container.appendChild(buttonDelete);
+            document.getElementById("list").appendChild(container);
+            saveList();
+        }
+
+        function saveList() {
+            var textareas = document.querySelectorAll(".task1");
+            textareas.forEach(function(box) {
+                box.textContent = box.value;
+            });
+
+            var checkboxes = document.querySelectorAll(".task-checkbox");
+            checkboxes.forEach(function(cb) {
+                if (cb.checked) {
+                    cb.setAttribute("checked", "checked");
+                } else {
+                    cb.removeAttribute("checked");
+                }
+            });
+
+            localStorage.storageSpace = document.getElementById("list").innerHTML;
+        }
+
+        function loadList() {
+            document.getElementById("list").innerHTML = localStorage.storageSpace;  
+            var containers = document.querySelectorAll(".task-container");
+            containers.forEach(function(container) {
+                var box = container.querySelector(".task1");
+                var checkbox = container.querySelector(".task-checkbox");
+                var associatedBtn = container.querySelector(".delete-btn");
+                
+                if (checkbox) {
+                    checkbox.checked = checkbox.hasAttribute("checked");
+                    checkbox.onclick = function() {
+                        if (checkbox.checked) {
+                            container.classList.add("completed");
+                        } else {
+                            container.classList.remove("completed");
+                        }
+                        saveList();
+                    };
+                }
+                if (box) {
+                    box.value = box.textContent;
+                    box.addEventListener("input", saveList);
+                }
+                if (associatedBtn) {
+                    associatedBtn.onclick = function() {
+                        container.remove();
+                        saveList();
+                    };
+                }
+            });
+        }
+    </script>
+</head>
+<body>
+    <h1>To-do List App</h1>
+    
+    <div class="controls-container">
+        <div id="displayDateTime" class="dateTimeSpace"></div>
+        <div class="createTask">
+            <input type="button" onclick="addTask()" value="Add Task">
+        </div>
+    </div>
+
+    <div id="list"></div>
+
+    <script>
+        displayDateTime();
+        if (localStorage.storageSpace) {
+            loadList();
+        }
+    </script>
+</body>
+</html>
+
