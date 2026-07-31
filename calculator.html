@@ -4,185 +4,213 @@
         <title>Calculator</title>
         <link rel="icon" type="image/x-icon" href="faviconCalculator.png" />
         <style>
-           body {
-                background: url(calculatorImage.jpg);
-                background-size: cover;
+            body {
+                background-color: #00a6eb;
                 color: black;
                 font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                margin: 0;
             }
+
+            .calculator-container {
+                display: flex;
+                flex-direction: column;
+                background-color: rgba(255, 255, 255, 0.15);
+                backdrop-filter: blur(10px);
+                padding: 20px;
+                border-radius: 20px;
+                box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            }
+
             p {
-                margin: 15px;
+                margin: 0 0 15px 0;
                 color: black;
-                width: 400px;
-                height: 40px;
-                font-size: 50pt;
-                padding-left: 10px;
-                padding-bottom: 20px;
+                width: 380px;
+                height: 70px;
+                font-size: 40pt;
+                padding: 0 10px;
+                text-align: right;
+                background-color: rgba(255, 255, 255, 0.5);
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                overflow: hidden;
             }
-            input[type="button"] {
-                background-color:#8ad5ec;
-                border-radius: 50%;
-                height: 75px;
-                width: 75px;
-                font-size: 25pt;
-                cursor: pointer;
+
+            #calculator-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
             }
+
             .row {
                 display: flex;
+                justify-content: space-between;
+                gap: 10px;
             }
-            .row div {
-                width: 70px;
-                height: 70px;
-                text-align: center;
-                line-height: 70px;
-                padding: 20px;
+
+            input[type="button"] {
+                background-color: #8ad5ec;
+                border: none;
+                border-radius: 50%;
+                height: 80px;
+                width: 80px;
+                font-size: 25pt;
+                cursor: pointer;
+                transition: background-color 0.1s ease;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            input[type="button"]:active {
+                background-color: #6bbad0;
             }
         </style>
     </head>
     <body>
-        <p id="inputValue"></p>
-        <div id="calculator-buttons">
-            <div class="row">
-                <div><input type="button" value="(" /></div>
-                <div><input type="button" value=")" /></div>
-                <div><input type="button" value="." /></div>
-                <div><input type="button" value="-" /></div>
+        <div class="calculator-container">
+            <p id="inputValue"></p>
+            <div id="calculator-buttons">
+                <div class="row">
+                    <input type="button" value="(" />
+                    <input type="button" value=")" />
+                    <input type="button" value="." />
+                    <input type="button" value="-" />
+                </div>
+                <div class="row">
+                    <input type="button" value="²√" />
+                    <input type="button" value="³√" />
+                    <input type="button" value="x²" />
+                    <input type="button" value="x³" />
+                </div>
+                <div class="row">
+                    <input type="button" value="AC" />
+                    <input type="button" value="=" />
+                    <input type="button" value="÷" />
+                    <input type="button" value="+" />
+                </div>
+                <div class="row">
+                    <input type="button" value="1" />
+                    <input type="button" value="2" />
+                    <input type="button" value="3" />
+                    <input type="button" value="-" />
+                </div>
+                <div class="row">
+                    <input type="button" value="4" />
+                    <input type="button" value="5" />
+                    <input type="button" value="6" />
+                    <input type="button" value="×" />
+                </div>
+                <div class="row">
+                    <input type="button" value="7" />
+                    <input type="button" value="8" />
+                    <input type="button" value="9" />
+                    <input type="button" value="0" />
+                </div>
             </div>
-            <div class="row">
-                <div><input type="button" value="²√" /></div>
-                <div><input type="button" value="³√" /></div>
-                <div><input type="button" value="x²" /></div>
-                <div><input type="button" value="x³" /></div>
-            </div>
-            <div class="row">
-                <div><input type="button" value="AC" /></div>
-                <div><input type="button" value="=" /></div>
-                <div><input type="button" value="÷" /></div>
-                <div><input type="button" value="+" /></div>
-            </div>
-            <div class="row">
-                <div><input type="button" value="1" /></div>
-                <div><input type="button" value="2" /></div>
-                <div><input type="button" value="3" /></div>
-                <div><input type="button" value="-" /></div>
-            </div>
-            <div class="row">
-                <div><input type="button" value="4" /></div>
-                <div><input type="button" value="5" /></div>
-                <div><input type="button" value="6" /></div>
-                <div><input type="button" value="×" /></div>
-            </div>
-             <div class="row">
-                <div><input type="button" value="7" /></div>
-                <div><input type="button" value="8" /></div>
-                <div><input type="button" value="9" /></div>
-                <div><input type="button" value="0" /></div>
-             </div>
         </div>
+
         <script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const display = document.getElementById("inputValue");
-        const buttonContainer = document.getElementById("calculator-buttons");
-        
-        // Initialize Web Audio Context
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        document.addEventListener("DOMContentLoaded", () => {
+            const display = document.getElementById("inputValue");
+            const buttonContainer = document.getElementById("calculator-buttons");
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
-        // Function to synthesize a realistic mechanical click sound
-        function playClick() {
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
+            function playClick() {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+                const bufferSize = audioCtx.sampleRate * 0.02; 
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+
+                const noiseNode = audioCtx.createBufferSource();
+                noiseNode.buffer = buffer;
+
+                const noiseGain = audioCtx.createGain();
+                noiseGain.gain.setValueAtTime(0.15, now);
+                noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
+
+                noiseNode.connect(noiseGain);
+                noiseGain.connect(audioCtx.destination);
+
+                const osc = audioCtx.createOscillator();
+                const oscGain = audioCtx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(120, now); 
+                osc.frequency.exponentialRampToValueAtTime(40, now + 0.015);
+
+                oscGain.gain.setValueAtTime(0.3, now);
+                oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.015);
+
+                osc.connect(oscGain);
+                oscGain.connect(audioCtx.destination);
+
+                noiseNode.start(now);
+                osc.start(now);
+                
+                noiseNode.stop(now + 0.02);
+                osc.stop(now + 0.02);
             }
 
-            const now = audioCtx.currentTime;
+            buttonContainer.addEventListener("click", (event) => {
+                if (event.target.type !== "button") return;
 
-            // 1. Create White Noise for the "crisp/plastic" texture
-            const bufferSize = audioCtx.sampleRate * 0.02; // Very short burst (20ms)
-            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-            const data = buffer.getChannelData(0);
-            for (let i = 0; i < bufferSize; i++) {
-                data[i] = Math.random() * 2 - 1;
-            }
+                playClick();
+                
+                const buttonValue = event.target.value;
 
-            const noiseNode = audioCtx.createBufferSource();
-            noiseNode.buffer = buffer;
-
-            const noiseGain = audioCtx.createGain();
-            noiseGain.gain.setValueAtTime(0.15, now);
-            noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
-
-            noiseNode.connect(noiseGain);
-            noiseGain.connect(audioCtx.destination);
-
-            // 2. Create a low pitch pop for the "body" of the button press
-            const osc = audioCtx.createOscillator();
-            const oscGain = audioCtx.createGain();
-
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(120, now); // Low thud frequency
-            osc.frequency.exponentialRampToValueAtTime(40, now + 0.015);
-
-            oscGain.gain.setValueAtTime(0.3, now);
-            oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.015);
-
-            osc.connect(oscGain);
-            oscGain.connect(audioCtx.destination);
-
-            // Play both simultaneously
-            noiseNode.start(now);
-            osc.start(now);
-            
-            noiseNode.stop(now + 0.02);
-            osc.stop(now + 0.02);
-        }
-
-        buttonContainer.addEventListener("click", (event) => {
-            if (event.target.type !== "button") return;
-
-            // Trigger the mechanical click sound
-            playClick();
-            
-            const buttonValue = event.target.value;
-
-            if (display.textContent.startsWith("= ") || display.textContent === "Error") {
-                display.textContent = "";
-            }
-
-            switch (buttonValue) {
-                case "=":
-                    try {
-                        let expr = display.textContent;
-                        expr = expr.replace(/÷/g, '/'); 
-                        expr = expr.replace(/×/g, '*');
-                        expr = expr.replace(/²√(\d+\.?\d*|\([^)]+\))/g, 'Math.sqrt($1)');
-                        expr = expr.replace(/³√(\d+\.?\d*|\([^)]+\))/g, 'Math.cbrt($1)');
-                        expr = expr.replace(/²/g, '**2');
-                        expr = expr.replace(/³/g, '**3');
-                        display.textContent = "= " + eval(expr);
-                    } catch (error) {
-                        display.textContent = "Error";
-                    }
-                    break;
-                case "AC":
+                if (display.textContent.startsWith("= ") || display.textContent === "Error") {
                     display.textContent = "";
-                    break;
-                case "²√":
-                    display.textContent += "²√";
-                    break;
-                case "³√":
-                    display.textContent += "³√";
-                    break;
-                case "x²":
-                    display.textContent += "²";
-                    break;
-                case "x³":
-                    display.textContent += "³";
-                    break;
-                default:
-                    display.textContent += buttonValue;
-                    break;
-            }
+                }
+
+                switch (buttonValue) {
+                    case "=":
+                        try {
+                            let expr = display.textContent;
+                            expr = expr.replace(/÷/g, '/'); 
+                            expr = expr.replace(/×/g, '*');
+                            expr = expr.replace(/²√(\d+\.?\d*|\([^)]+\))/g, 'Math.sqrt($1)');
+                            expr = expr.replace(/³√(\d+\.?\d*|\([^)]+\))/g, 'Math.cbrt($1)');
+                            expr = expr.replace(/²/g, '**2');
+                            expr = expr.replace(/³/g, '**3');
+                            display.textContent = "= " + eval(expr);
+                        } catch (error) {
+                            display.textContent = "Error";
+                        }
+                        break;
+                    case "AC":
+                        display.textContent = "";
+                        break;
+                    case "²√":
+                        display.textContent += "²√";
+                        break;
+                    case "³√":
+                        display.textContent += "³√";
+                        break;
+                    case "x²":
+                        display.textContent += "²";
+                        break;
+                    case "x³":
+                        display.textContent += "³";
+                        break;
+                    default:
+                        display.textContent += buttonValue;
+                        break;
+                }
+            });
         });
-    });
-</script>
+        </script>
     </body>
 </html>
