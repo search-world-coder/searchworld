@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Password Page</title>
+        <link rel="icon" type="image/svg+xml" href="searchfavicon.png" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+            body {
+                background-color: #f0f9fc;
+                color: #333333;
+                margin: 0;
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                box-sizing: border-box;
+                padding: 20px;
+            }
+
+            .portal-card {
+                background-color: #ffffff;
+                border: 1px solid rgba(138, 213, 236, 0.3);
+                border-radius: 16px;
+                padding: 40px;
+                max-width: 500px;
+                width: 100%;
+                box-shadow: 0 10px 30px rgba(138, 213, 236, 0.15);
+                box-sizing: border-box;
+                text-align: center;
+            }
+
+            h1 {
+                margin-top: 0;
+                font-size: 26pt;
+                color: #111111;
+                font-weight: 700;
+                letter-spacing: -0.5px;
+                margin-bottom: 10px;
+            }
+
+            h2 {
+                font-size: 13pt;
+                color: #555555;
+                font-weight: 500;
+                margin-bottom: 25px;
+                line-height: 1.5;
+            }
+
+            .app-preview-list {
+                font-size: 10.5pt;
+                color: #777777;
+                background-color: #f7fcfe;
+                border: 1px solid rgba(138, 213, 236, 0.2);
+                border-radius: 8px;
+                padding: 15px 20px;
+                margin-bottom: 30px;
+                text-align: left;
+                list-style-type: square;
+            }
+
+            .app-preview-list li {
+                margin: 6px 0;
+            }
+
+            .input-group {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                align-items: center;
+                width: 100%;
+            }
+
+            input[type="password"] {
+                width: 100%;
+                padding: 14px;
+                background-color: white;
+                border: 1px solid #cccccc;
+                border-radius: 8px;
+                font-size: 12pt;
+                box-sizing: border-box;
+                transition: all 0.2s ease;
+                text-align: center;
+            }
+
+            input[type="password"]:focus {
+                border-color: #8ad5ec;
+                box-shadow: 0 0 0 3px rgba(138, 213, 236, 0.25);
+                outline: none;
+            }
+
+            input[type="button"] {
+                width: 100%;
+                padding: 14px;
+                background-color: #8ad5ec;
+                border: none;
+                border-radius: 8px;
+                font-size: 12pt;
+                font-weight: 600;
+                color: #111111;
+                cursor: pointer;
+                transition: background-color 0.2s ease, transform 0.1s ease;
+                box-shadow: 0 4px 12px rgba(138, 213, 236, 0.2);
+            }
+
+            input[type="button"]:hover {
+                background-color: #6bbad0;
+            }
+
+            input[type="button"]:active {
+                transform: scale(0.98);
+            }
+
+            @media (max-width: 480px) {
+                .portal-card {
+                    padding: 30px 20px;
+                }
+                h1 {
+                    font-size: 20pt;
+                }
+            }
+        </style>
+        <script src="indexScript.js"></script>
+    </head>
+    <body>
+        <div class="portal-card">
+            <h1>Welcome to Search World!</h1>
+            <h2>Explore a collection of utility tools, interactive quizzes, and classic games.</h2>
+            
+            <ul class="app-preview-list">
+                <li>Calculator</li>
+                <li>To-Do List App</li>
+                <li>Chemistry: Mole Calculator</li>
+                <li>Science: Quiz</li>
+                <li>Snake: Classic Nokia Variant</li>
+                <li>Tic-Tac-Toe & Rock-Paper-Scissors</li>
+                <li>Notes App</li>
+            </ul>
+
+            <h2>Enter by typing the password:</h2>
+            <div class="input-group">
+                <input type="password" id="passwordBox" placeholder="Type the password here..." />
+                <input type="button" onclick="checkPassword();" value="Check Password" />
+            </div>
+        </div>
+    </body>
+</html>
