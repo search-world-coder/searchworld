@@ -2,17 +2,21 @@
 <html>
     <head>
         <title>Calculator</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
         <link rel="icon" type="image/x-icon" href="faviconCalculator.png" />
         <style>
             body {
-                background-color: #00a6eb;
+                background: url(calculatorImage.jpg) no-repeat center center fixed;
+                background-size: cover;
                 color: black;
                 font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
                 display: flex;
-                justify-content: center;
+                justify-content: flex-start;
                 align-items: center;
                 min-height: 100vh;
                 margin: 0;
+                padding-left: 5%;
+                box-sizing: border-box;
             }
 
             .calculator-container {
@@ -23,22 +27,27 @@
                 padding: 20px;
                 border-radius: 20px;
                 box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+                width: 100%;
+                max-width: 380px;
+                box-sizing: border-box;
             }
 
             p {
                 margin: 0 0 15px 0;
                 color: black;
-                width: 380px;
-                height: 70px;
+                min-height: 70px;
+                height: auto;
                 font-size: 40pt;
-                padding: 0 10px;
+                padding: 10px 15px;
                 text-align: right;
                 background-color: rgba(255, 255, 255, 0.5);
                 border-radius: 10px;
                 display: flex;
-                align-items: center;
+                align-items: flex-end;
                 justify-content: flex-end;
-                overflow: hidden;
+                white-space: normal;
+                word-break: break-all;
+                box-sizing: border-box;
             }
 
             #calculator-buttons {
@@ -65,10 +74,24 @@
                 display: flex;
                 justify-content: center;
                 align-items: center;
+                flex: 1;
+                max-width: 80px;
+                aspect-ratio: 1 / 1;
+                touch-action: manipulation;
             }
 
             input[type="button"]:active {
                 background-color: #6bbad0;
+            }
+
+            @media (max-width: 600px) {
+                body {
+                    justify-content: center;
+                    padding-left: 0;
+                }
+                .calculator-container {
+                    max-width: 90%;
+                }
             }
         </style>
     </head>
@@ -164,6 +187,19 @@
                 osc.stop(now + 0.02);
             }
 
+            function adjustFontSize() {
+                const len = display.textContent.length;
+                if (len > 24) {
+                    display.style.fontSize = "16pt";
+                } else if (len > 16) {
+                    display.style.fontSize = "22pt";
+                } else if (len > 10) {
+                    display.style.fontSize = "30pt";
+                } else {
+                    display.style.fontSize = "40pt";
+                }
+            }
+
             buttonContainer.addEventListener("click", (event) => {
                 if (event.target.type !== "button") return;
 
@@ -209,6 +245,8 @@
                         display.textContent += buttonValue;
                         break;
                 }
+                
+                adjustFontSize();
             });
         });
         </script>
